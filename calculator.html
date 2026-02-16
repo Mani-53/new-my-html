@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+
+        }
+
+        /* #div {
+            width: 320px;
+            height: 380px;
+            border: 1px solid black;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5em;
+            padding: 20px;
+            background-color: blueviolet;
+        } */
+
+        #div {
+            display: grid;
+            width: 320px;
+            height: 380px;
+            border: 1px solid black;
+            gap: 1.5em;
+            padding: 20px;
+            background-color: blueviolet;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+        }
+
+        #div2 {
+            grid-column-start: 1;
+            grid-column-end: 5;
+            background-color: black;
+            height: 100px;
+            display: flex;
+            justify-content: right;
+        }
+
+        .num {
+            border: 1px solid;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: darkorange;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #zero {
+            grid-column-start: 1;
+            grid-column-end: 3;
+        }
+
+        #equal {
+            grid-row-start: 5;
+            grid-row-end: 7;
+            grid-column-start: 4;
+            background-color: darkorange;
+            color: white;
+            border-radius: 10px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        var x = document.createElement("div")
+        x.id = "div"
+        document.body.appendChild(x)
+        var y = document.createElement("div")
+        y.id = "div2"
+        x.appendChild(y)
+        var p = document.createElement("h1")
+        y.appendChild(p)
+        p.style.color = "white"
+        p.id = "p"
+        var ac = document.createElement("div")
+        ac.innerText = "AC"
+        ac.className = "num"
+        x.appendChild(ac)
+        var del = document.createElement("div")
+        del.innerText = "DEL"
+        del.className = "num"
+        x.appendChild(del)
+        var division = document.createElement("div")
+        division.innerText = "/"
+        division.className = "num"
+        x.appendChild(division)
+        var plus = document.createElement("div")
+        plus.innerText = "+"
+        plus.className = "num"
+        x.appendChild(plus)
+        var one = document.createElement("div")
+        one.innerText = '1'
+        one.className = "num"
+        x.appendChild(one)
+        var two = document.createElement("div")
+        two.innerText = "2"
+        two.className = "num"
+        x.appendChild(two)
+        var three = document.createElement("div")
+        three.innerText = "3"
+        three.className = "num"
+        x.appendChild(three)
+        var minus = document.createElement("div")
+        minus.innerText = "-"
+        x.appendChild(minus)
+        minus.className = "num"
+        var four = document.createElement("div")
+        four.innerText = "4"
+        four.className = "num"
+        x.appendChild(four)
+        var five = document.createElement("div")
+        five.innerText = "5"
+        five.className = "num"
+        x.appendChild(five)
+        var six = document.createElement("div")
+        six.innerText = "6"
+        six.className = "num"
+        x.appendChild(six)
+        var mul = document.createElement("div")
+        mul.innerText = "*"
+        x.appendChild(mul)
+        mul.className = "num"
+        var seven = document.createElement("div")
+        seven.innerText = "7"
+        seven.className = "num"
+        x.appendChild(seven)
+        var eight = document.createElement("div")
+        eight.innerText = "8"
+        eight.className = "num"
+        x.appendChild(eight)
+        var nine = document.createElement("div")
+        nine.innerText = "9"
+        nine.className = "num"
+        x.appendChild(nine)
+        var equal = document.createElement("div")
+        equal.innerText = "="
+        x.appendChild(equal)
+        equal.className = "num"
+
+        equal.id = "equal"
+        var zero = document.createElement("div")
+        zero.innerText = "0"
+        zero.className = "num"
+        x.appendChild(zero)
+        zero.id = "zero"
+        var pullstop = document.createElement("div")
+        pullstop.className = "num"
+        pullstop.innerText = "."
+        x.appendChild(pullstop)
+
+        var expression = ""
+        // var display = p
+        var btns = document.querySelectorAll(".num")
+        btns.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var value = btn.innerText
+
+                if (value == "AC") {
+                    expression = ""
+                    p.innerText = expression
+                }
+                else if (value == "DEL") {
+                    expression = expression.slice(0, -1)
+                    p.innerText = expression
+                }
+                else if (value == "=") {
+                    expression = eval(expression)
+                    p.innerText = expression
+                }
+                else {
+                    expression = expression + value
+                    p.innerText = expression
+                }
+            })
+        })
+
+    </script>
+</body>
+
+</html>

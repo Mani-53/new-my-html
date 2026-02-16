@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form name="sform" onsubmit="handleSubmit(event)">
+        Full Name:
+        <br>
+        <input type="text" id="full">
+        <br>
+        Gender:
+        <br>
+        <input type="radio" name="gender" value="F" id="female" id="gender"><label for="female">:Female</label>
+        <input type="radio" name="gender" value="M" id="male"><label for="male">:Male</label>
+        <input type="radio" name="gender" value="O" id="others"><label for="others">:Others</label>
+        <br>
+        Technology:
+        <br>
+
+        <input type="checkbox" name="technology" value="js">:Javascript
+        <input type="checkbox" name="technology" value="rjs">:ReactJS
+        <input type="checkbox" name="technology" value="ajs">:Angular
+        <input type="checkbox" name="technology" value="njs">:NodeJS
+        <br>
+        Address:
+        <br>
+
+        <textarea id="add"></textarea>
+        <br>
+        <button>Show Student</button>
+    </form>
+    <h1>Entered Text:<span id="d1"></span></h1>
+
+    <table border="1px">
+        <thead>
+            <tr>
+                <td onclick="fun('fullname')">fullname</td>
+                <td onclick="fun('gender')">gender </td>
+                <td onclick="fun('technologies')">technologies</td>
+                <td onclick="fun('address')">address</td>
+            </tr>
+        </thead>
+        <tbody id="table"></tbody>
+    </table>
+
+    <script>
+        var arr = []
+
+
+
+        function handleSubmit(ev) {
+            ev.preventDefault()
+            var newStudent = {
+                fullname: '',
+                gender: "",
+                technologies: [],
+                address: ""
+            }
+            newStudent.technologies = []
+            newStudent.fullname = document.getElementById("full").value
+
+            newStudent.gender = sform.gender.value
+
+            document.sform.technology.forEach(function (e) {
+                if (e.checked) {
+                    newStudent.technologies.push(e.value)
+                }
+
+            });
+            newStudent.address = document.getElementById("add").value;
+            arr.push(newStudent)
+            console.log(newStudent)
+            mani()
+            document.sform.reset()
+
+        }
+
+
+        function fun(k) {
+            arr.sort(function (a, b) {
+                return a[k] > b[k] ? 1 : -1
+            })
+
+            mani()
+        }
+
+
+        function mani() {
+            var r = document.getElementById("table")
+            r.innerText = ""
+
+            arr.forEach(function (s) {
+
+                var x = document.createElement("tr")
+                var y = document.createElement("td")
+                y.innerText = s.fullname
+
+                var g = document.createElement("td")
+                g.innerText = s.gender
+
+                var t = document.createElement("td")
+                t.innerText = s.technologies
+
+                var a = document.createElement("td")
+                a.innerText = s.address
+                x.appendChild(y)
+                x.appendChild(g)
+                x.appendChild(t)
+                x.appendChild(a)
+                document.getElementById("table").appendChild(x)
+
+            })
+
+
+        }
+
+
+
+    </script>
+</body>
+
+</html>

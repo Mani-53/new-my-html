@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            margin: 0px;
+            /* overflow: hidden; */
+        }
+
+        #main {
+            /* border: 1px solid; */
+            width: 100%;
+            box-sizing: border-box;
+            box-shadow: 0.2em 0.2em 0.2em 0.1em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0.5em;
+            background-color: lightseagreen;
+        }
+
+        #d1 #ul {
+            display: inline-block;
+
+        }
+
+        #d1 {
+            width: 60%;
+            /* border: 1px solid; */
+            display: inline-block;
+            box-sizing: border-box;
+            margin: -4px;
+        }
+
+        li {
+            display: inline-block;
+            padding: 0.5em;
+            color: white;
+        }
+
+        #d2 {
+            display: inline-block;
+            /* border: 1px solid; */
+            /* box-sizing: border-box; */
+            width: 30%;
+            box-sizing: border-box;
+
+
+        }
+
+        #icon {
+            vertical-align: middle;
+
+        }
+
+        #d2 #btn1,
+        #btn2 {
+            padding: 0.6em;
+
+        }
+
+        #btn1 {
+            position: relative;
+            left: 0.5em;
+            border-radius: 0.3em;
+            border: 0.01em solid;
+            background-color: white;
+        }
+
+        #btn2 {
+            position: relative;
+            left: 0.9em;
+            background-color: #ffc107;
+            border-radius: 0.3em;
+            border: 0.01em solid #e9b722;
+
+
+        }
+
+        input {
+            padding: 0.6em;
+            border-radius: 0.3em;
+            border: 0.01em solid;
+
+        }
+
+        #d3 {
+            display: flex;
+            width: 10%;
+            box-sizing: border-box;
+
+        }
+
+        #ul2 {
+            height: 0;
+            overflow: hidden;
+            /* opacity: 0; */
+            /* transition: height 0.4s ease,opacity 0.4s ease; */
+        }
+
+
+        #check {
+            display: none;
+        }
+
+        @media screen and (max-width:800px) {
+            .nav {
+                display: none;
+            }
+
+            #d2 {
+                display: none;
+            }
+
+
+            .bi-list {
+                font-size: 1.5em;
+                color: white;
+                display: flex;
+                position: fixed;
+                top: 20px;
+
+
+            }
+
+
+            #check:checked~#ul2 {
+                height: auto;
+                position: absolute;
+                top: 55px;
+                left: 0px;
+                width: 93%;
+                background-color: lightblue;
+                text-align: center;
+                /* opacity: 1; */
+                transition: 0.4s ease, 0.4s ease;
+
+            }
+
+
+            #icon {
+                position: relative;
+                left: -30px;
+            }
+
+            #ul2 li {
+                display: block;
+                color: blue;
+                width: 100%;
+                border-bottom: 2px solid white;
+                box-sizing: border-box;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="d1">
+            <ul id="ul">
+                <li id="icon"> <i class="bi bi-bootstrap-fill" style="font-size: 1.5em;" id="icon"></i></li>
+                <li class="nav">Home</li>
+                <li class="nav">Features</li>
+                <li class="nav">Pricing</li>
+                <li class="nav">FAQs</li>
+                <li class="nav">About</li>
+            </ul>
+        </div>
+        <div id="d2">
+            <input type="text" placeholder="search..">
+            <button id="btn1">Login</button>
+            <button id="btn2">Sign-up</button>
+        </div>
+        <div id="d3">
+            <input type="checkbox" id="check">
+            <label for="check"><i class="bi bi-list"></i></label>
+            <ul id="ul2">
+                <li>Home</li>
+                <li>Features</li>
+                <li>Pricing</li>
+                <li>FAQs</li>
+                <li>About</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>

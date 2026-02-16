@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // function abc(a) {
+        //     a()
+        // }
+        // abc(function () {
+        //     console.log("hi")
+        // })
+        // function abc(a, b) {
+        //     a();
+        //     b();
+        // }
+        // abc(function () {
+        //     console.log("hello")
+        // },
+        //     function () {
+        //         console.log("hi")
+        //     })
+        // function abc(x, y) {
+        //     x()
+        // }
+        // abc(function () {
+        //     var ar = [8, 90, 56, 34, 12];
+        //     for (var i = 0; i <= ar.length - 1; i++) {
+        //         console.log(ar[i])
+        //     }
+        // })
+        // var x = function (a, b) {
+        //     if (a === b) {
+        //         console.log(a)
+        //     }
+        //     else {
+        //         console.log(b)
+        //     }
+        // }
+        // console.log(x(4, 9))
+        // a = "hi"
+        // function fun() {
+        //     console.log(a)
+        //     var a = "how are you"
+
+
+        // }
+        // fun()
+        // console.log(a)
+        // let i = 10
+        // if (true) {
+        //     console.log(i)
+        //     let i = 20
+        // }
+        var br = []
+        for (var i = 4; i <= 6; i++) {
+            br.push(function () { console.log(i) })
+        }
+        br[0]()
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .abc {
+            width: 200px;
+            padding: 3px;
+            border: 1px solid lightblue;
+            border-collapse: collapse;
+
+        }
+
+        .abc:hover {
+            width: 210px;
+            height: 210px;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="n">
+
+    </ul>
+    <script>
+        // var a = document.createElement("h1");
+        // a.innerText = "hello dom world";
+        // document.body.appendChild(a);
+        // var a = document.createElement("h1");
+        // a.innerText = "HELLO DOM WORLD";
+        // document.body.appendChild(a);
+        // a.style.color = "red"
+
+
+        // var ar = ["mani", "teja", "bramha", "teja"];
+
+        // for (var i = 0; i <= ar.length - 1; i++) {
+        //     newlist = document.createElement("li");
+        //     newlist.innerText = ar[i];
+        //     document.body.appendChild(newlist);
+        //     document.getElementById("n").appendChild(newlist)
+        // }
+
+        var images = [
+            "https://finalweapon.net/wp-content/uploads/2025/03/Solo-Leveling-Season-2-final-episode-trailer.webp",
+            "https://tse1.mm.bing.net/th?q=solo+leveling+season+4+release+date",
+            "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/10/solo.jpg"
+        ];
+
+        for (var i = 0; i < images.length; i++) {
+            var image = document.createElement("img");
+            image.src = images[i];
+            document.getElementById("n").appendChild(image);
+            image.classList.add("abc")
+        }
+
+
+
+    </script>
+</body>
+
+</html>

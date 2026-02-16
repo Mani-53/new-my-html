@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        var people = [
+            {
+                "firstname": "Praveen",
+                "lastname": "gubbala",
+                "age": 36,
+                "gender": "male",
+                "city": "hyd",
+                "salary": 10000
+            },
+            {
+                "firstname": "srikanth",
+                "lastname": "gubbala",
+                "age": 32,
+                "gender": "male",
+                "city": "bangalore",
+                "salary": 20000
+            },
+            {
+                "firstname": "Pradeep",
+                "lastname": "reddy",
+                "age": 21,
+                "gender": "male",
+                "city": "hyd",
+                "salary": 25000
+            },
+            {
+                "firstname": "mounika",
+                "lastname": "mudiraj",
+                "age": 20,
+                "gender": "female",
+                "city": "nalgonda",
+                "salary": 30000
+            },
+            {
+                "firstname": "nikhil",
+                "lastname": "m",
+                "age": 22,
+                "gender": "male",
+                "city": "guntur",
+                "salary": 2000
+            },
+            {
+                "firstname": "riya",
+                "lastname": "bhadouria",
+                "age": 14,
+                "gender": "female",
+                "city": "indore",
+                "salary": 40000
+            },
+        ]
+        // x = people.map(function (b) {
+        //     return b.firstname + " " + b.lastname
+        // })
+        // console.log(x)
+        // x = people.filter(function (a) {
+        //     return a.age > 25 ? console.log(a.firstname) : false
+        // })
+        // console.log(x)
+        // x = people.filter(function (a) {
+        //     return a.gender == "female" ? console.log(a.firstname) : false
+        // })
+        // x = people.filter(function (a) {
+        //     if (a.salary > 25000) {
+        //         console.log(a.firstname)
+        //         return y = a.salary + (0.15 * a.salary)
+
+        //     }
+        // })
+        // console.log(x)
+        // y = prompt()
+        // // people.city = y
+        // x = people.filter(function (a) {
+        //     if (a.city == y) {
+        //         return a.firstname
+        //     }
+        // })
+        // console.log(x)
+        // sum = 0
+        // x = people.reduce(function (a, b) {
+        //     sum = sum + b.salary
+        //     return sum
+        // })
+        // console.log(x)
+        // x = people.filter(function (a) {
+        //     if (a.salary > 25000) {
+        //         return a.firstname
+        //     }
+
+        // })
+        // console.log(x)
+        // y = prompt()
+        // x = people.filter(function (a) {
+        //     if (a.city == y) {
+        //         console.log(a.firstname)
+        //     }
+        // })
+        // fullnames = people.map(function (a) {
+
+        //     return a.firstname + " " + a.lastname
+        // })
+        // console.log(fullnames.sort())
+        // x = people.sort(function (a, b) {
+        //     if (a.age > b.age) {
+        //         return 1
+        //     }
+        //     else {
+        //         return -1
+        //     }
+        // })
+        // console.log(x)
+        // full = people.map(function (a) {
+        //     return a.firstname + " " + a.lastname
+        // })
+        // console.log(full)
+        // full = people.map(function (a) {
+        //     return a.firstname.toUpperCase() + " " + a.lastname
+        // })
+        // console.log(full)
+        // console.log(full.sort().reverse())
+
+
+
+
+        // x = people.filter(function (a, b) {
+        //     if (a.age > 25 && a.gender == "male") {
+        //         return true
+        //     }
+        // })
+        // console.log(x)
+        // x = people.filter(a => a.firstname[0] == 'P')
+        // console.log(x)
+        // y = people.map(b => (b.firstname.toUpperCase() + " " + b.lastname))
+
+        // console.log(y)
+        x = people.reduce(function (a, b) {
+            if (b.firstname[0] == "P") {
+                a.push(b.firstname.toUpperCase() + " " + b.lastname)
+            }
+            return a
+        }, [])
+        console.log(x)
+        //     x = people.reduce(function (a, b) {
+        //         a = a + b.age
+        //         return a
+        //     }, 0) / people.length | 0
+        //     console.log(x)
+        if (10 > 49) {
+            var b = 199;
+        }
+        console.log(b)
+        var x = 10
+        function abc() {
+            x = x + 1
+            console.log(x)
+            var x = 23
+            console.log(x)
+         }
+        abc()
+        console.log(x)
+
+    </script>
+</body>
+
+</html>

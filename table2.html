@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        #t1 {
+            background-color: yellowgreen;
+        }
+
+        #t2 {
+            background-color: darkviolet
+        }
+
+        #table tr:hover {
+            background-color: red;
+
+        }
+
+        #table2 tr:hover {
+            background-color: lightpink;
+        }
+
+        #th:hover {
+            background-color: firebrick;
+        }
+
+        #th2:hover {
+            background-color: navy;
+        }
+    </style>
+
+</head>
+
+<body>
+    <table border="1px" id="t1">
+        <thead>
+            <tr id="th">
+                <th onclick="mani('firstname')">firstName</th>
+                <th onclick="mani('lastname')">Lastname</th>
+                <th onclick="mani('age')">Age </th>
+                <th onclick="mani('gender')"> Gender </th>
+                <th onclick="mani('city')"> City </th>
+                <th onclick="mani('salary')"> Salary </th>
+            </tr>
+        </thead>
+        <tbody id="table">
+
+        </tbody>
+    </table><br><br>
+    <table border="1px" id="t2">
+        <thead>
+            <tr id="th2">
+                <th onclick="teja('firstname')">firstName</th>
+                <th onclick="teja('lastname')">Lastname</th>
+                <th onclick="teja('age')">Age </th>
+                <th onclick="teja('gender')"> Gender </th>
+                <th onclick="teja('city')"> City </th>
+                <th onclick="teja('salary')"> Salary </th>
+            </tr>
+        </thead>
+        <tbody id="table2">
+
+        </tbody>
+    </table>
+
+    <script>
+
+        var people = [
+
+            {
+
+                "firstname": "praveen",
+                "lastname": "gubbala",
+                "age": 36,
+                "gender": "male",
+                "city": "hyd",
+                "salary": 10000
+
+            },
+
+            {
+
+                "firstname": "srikanth",
+                "lastname": "gubbala",
+                "age": 32,
+                "gender": "male",
+                "city": "bengaluru",
+                "salary": 20000
+
+            },
+
+            {
+
+                "firstname": "pradeep",
+                "lastname": "reddy",
+                "age": 21,
+                "gender": "male",
+                "city": "hyd",
+                "salary": 30000
+
+            },
+
+            {
+
+                "firstname": "mounika",
+                "lastname": "mudiraj",
+                "age": 20,
+                "gender": "female",
+                "city": "nalgonda",
+                "salary": 30000
+
+            },
+
+            {
+
+                "firstname": "nikhil",
+                "lastname": "m",
+                "age": 22,
+                "gender": "male",
+                "city": "guntur",
+                "salary": 2000
+
+            },
+
+            {
+
+                "firstname": "riya",
+                "lastname": "bhadouria",
+                "age": 14,
+                "gender": "female",
+                "city": "indore",
+                "salary": 40000
+
+            }
+        ]
+        var males = people.filter(function (e) {
+            if (e.gender == "male") {
+                return true
+            }
+        })
+        var females = people.filter(function (f) {
+            if (f.gender == "female") {
+                return true
+            }
+        })
+        function fun() {
+            for (var i = 0; i <= males.length - 1; i++) {
+
+                var newrow = document.createElement("tr")
+                var fname = document.createElement("td")
+                fname.innerText = males[i].firstname;
+
+                var lname = document.createElement("td")
+                lname.innerText = males[i].lastname;
+
+                var age = document.createElement("td")
+                age.innerText = males[i].age;
+
+                var gender = document.createElement("td")
+                gender.innerText = males[i].gender;
+
+                var city = document.createElement("td")
+                city.innerText = males[i].city;
+
+                var salary = document.createElement("td")
+                salary.innerText = males[i].salary;
+
+                newrow.appendChild(fname)
+                newrow.appendChild(lname)
+                newrow.appendChild(age)
+                newrow.appendChild(gender)
+                newrow.appendChild(city)
+                newrow.appendChild(salary)
+
+                var x = document.getElementById("table").appendChild(newrow)
+
+                // //var x = document.getElementById("table").appendChild(newrow)
+                // var l = people.filter(function (e) {
+                //     if (gender.innerText == "male")
+                //         return document.getElementById("table").appendChild(newrow)
+                //     else
+                //         return document.getElementById("table2").appendChild(newrow)
+
+                // })
+
+            }
+        }
+        fun()
+        function fun2() {
+            for (var i = 0; i <= females.length - 1; i++) {
+
+                var newrow = document.createElement("tr")
+                var fname = document.createElement("td")
+                fname.innerText = females[i].firstname;
+
+                var lname = document.createElement("td")
+                lname.innerText = females[i].lastname;
+
+                var age = document.createElement("td")
+                age.innerText = females[i].age;
+
+                var gender = document.createElement("td")
+                gender.innerText = females[i].gender;
+
+                var city = document.createElement("td")
+                city.innerText = females[i].city;
+
+                var salary = document.createElement("td")
+                salary.innerText = females[i].salary;
+
+                newrow.appendChild(fname)
+                newrow.appendChild(lname)
+                newrow.appendChild(age)
+                newrow.appendChild(gender)
+                newrow.appendChild(city)
+                newrow.appendChild(salary)
+
+                var x = document.getElementById("table2").appendChild(newrow)
+
+                // //var x = document.getElementById("table").appendChild(newrow)
+                // var l = people.filter(function (e) {
+                //     if (gender.innerText == "male")
+                //         return document.getElementById("table").appendChild(newrow)
+                //     else
+                //         return document.getElementById("table2").appendChild(newrow)
+
+                // })
+
+            }
+        } fun2()
+        function mani(m) {
+            males.sort(function (a, b) {
+                if (a[m] > b[m]) {
+                    return 1
+                }
+                else {
+                    return -1
+                }
+            })
+            document.getElementById("table").innerHTML = ""
+            fun()
+        }
+        function teja(k) {
+            females.sort(function (a, b) {
+                return a[k] > b[k] ? 1 : -1
+
+            })
+            document.getElementById("table2").innerText = ""
+
+            fun2()
+        }
+    </script>
+</body>
+
+</html>

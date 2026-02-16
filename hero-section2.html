@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+        }
+
+        #main {
+            width: 100%;
+            /* border: 1px solid; */
+            display: flex;
+            /* flex-direction: column; */
+            height: 600px;
+            box-shadow: 8px 9px 10px 0.3em;
+            border-radius: 0.5em;
+        }
+
+        #div1 {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: left;
+            box-sizing: border-box;
+            /* border: 1px solid; */
+            padding-left: 30px;
+            /* vertical-align: middle; */
+        }
+
+        #div2 {
+            width: 50%;
+            /* border: 1px solid; */
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* vertical-align: middle; */
+
+        }
+
+        img {
+            width: 80%;
+            height: 400px;
+
+        }
+
+        #p {
+            width: 60%;
+            margin: 0px;
+            padding: 10px;
+            padding-left: 0px;
+            font-size: 20px
+        }
+
+        h1 {
+            width: 50%;
+            margin: 0px;
+            font-weight: 700;
+            font-size: 2.5em;
+        }
+
+        #div4 {
+            padding: 15px;
+            padding-left: 0px;
+
+        }
+
+        #div3 button {
+            width: 100px;
+
+            border-radius: 0.5em;
+            border: 0px;
+
+        }
+
+        #btn1 {
+            background-color: #4f94fa;
+            color: white;
+            padding: 15px;
+
+        }
+
+        #btn2 {
+            padding: 15px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main">
+        <div id="div1">
+            <h1>Responsive left-aligned hero with image</h1>
+            <div id="div4">
+                <p id="p">Quickly design and customize responsive mobile-first sites with Bootstrap, the world’s most
+                    popular
+                    front-end open source toolkit, featuring Sass variables and mixins, responsive grid system,
+                    extensive
+                    prebuilt components, and powerful JavaScript plugins.</p>
+            </div>
+
+            <div id="div3">
+                <button id="btn1">Primary</button>
+                <button id="btn2">Default</button>
+            </div>
+        </div>
+
+
+        <div id="div2">
+            <img src="https://getbootstrap.com/docs/5.3/examples/heroes/bootstrap-themes.png" alt="">
+        </div>
+    </div>
+</body>
+
+</html>

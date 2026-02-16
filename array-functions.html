@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+
+        // x = a.reduce(function (a, b) {
+        //     console.log(a, b);
+        // })
+        // console.log(x)
+        // x = a.filter(function (b, i) {
+        //     return i == 0 ? false : true
+        // })
+        // console.log(x)
+        // x = a.filter((b, i) => {
+        //     return i == a.length - 1 ? false : true
+        // })
+        // console.log(x)
+        // function fun(a) {
+        //     a.reverse()
+        //     console.log(a)
+        // }
+        // a = [1, 2, 3, 4, 5]
+        // fun(a)
+        // x = a.filter(function (b, i) {
+        //     if (i > 4) {
+        //         return false
+        //     }
+        //     else {
+        //         return true
+        //     }
+        // })
+        // console.log(x)
+        // console.log(dr)
+        // x = a.filter(function (b, i) {
+        //     return true
+        // })
+        // console.log(x)
+        // x = a.sort(function (b, i) {
+        //     if (b > i) {
+        //         return 1
+        //     }
+        //     else {
+        //         return -1
+        //     }
+
+        // })
+        // console.log(x)
+        // x = a.filter(function (b, i) {
+        //     return b % 2 == 0 ? true : false
+        // })
+        // console.log(x)
+        a = [11, 22, 33, 44, 55]
+        // x = a.reverse(function (b, i) {
+        //     // return a[0] == true ? false : true
+        //     if(a[0]==true){
+        //         return false
+
+        //     }
+        //     else{
+        //         return true
+        //     }
+        // })
+        // console.log(x)
+        // a.reverse()
+        // x = a.filter(function (a, b) {
+        //     // console.log(a, b)
+        //     if (b == a.length - 1) {
+        //         return false
+        //     }
+        //     else {
+        //         return true
+        //     }
+        // })
+        // console.log(x)
+
+        // x = a.reduce(function (a, b) {//in reduce call back function parameters are accumulator, element, index, array
+
+        //     if (b < a) {
+        //         a = b;
+        //     }
+        //     return a
+        // }, a[0])
+        // console.log(x)
+        // x = a.reduce(function (sum, b) {
+        //     return sum + b
+        // }, 0) / a.length
+        // console.log(x)
+        // y = +prompt()
+        // x = a.filter(function (b, i) {
+        //     return b > y ? true : false
+        // })
+        // console.log(x)
+        // y = +prompt()
+        // x = a.reduce(function (a, b, i) {
+        //     if (y == b) {
+        //         return y
+        //     }
+        // })
+        // console.log("yes it is in the given array : " + x)
+        // x = a.reduce(function (a, b) {
+        //     count = 0
+        //     if (b == b) {
+        //         return count++
+        //     }
+        // })
+        // console.log(x)
+        var s = [
+            {
+                name: "mani",
+                age: 18,
+                likes: "listening music",
+            },
+            {
+                name: "mani",
+                age: 18,
+                likes: "listening music",
+            },
+            {
+                name: "teja",
+                age: 19,
+                likes: "reading novels",
+            },
+        ]
+        s = s.map(function (s) {
+            s.minority = s.age >= 18;
+            return s
+        })
+        console.log(s)
+        s = s.find(function (p) {
+            if (p.likes == "reading novels") {
+                return true
+            }
+        })
+        console.log(s)
+
+
+
+
+    </script>
+</body>
+
+</html>

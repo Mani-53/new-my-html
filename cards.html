@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        li {
+            border: 1px solid black;
+            height: 200px;
+            width: 300px;
+            padding: 30px;
+            background-color: lightblue;
+            border-radius: 10px;
+        }
+
+        #div {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+
+        }
+
+        li:hover {
+            height: 210px;
+            width: 310px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="div">
+
+
+    </div>
+    <script>
+        const actors = [
+            {
+                name: "Anushka Shetty",
+                firstFilm: "Super (2005)",
+                birthPlace: "Mangaluru, Karnataka, India",
+                gender: "female"
+            },
+            {
+                name: "Samantha Ruth Prabhu",
+                firstFilm: "Ye Maaya Chesave (2010)",
+                birthPlace: "Chennai, Tamil Nadu, India",
+                gender: "female"
+            },
+            {
+                name: "Kajal Aggarwal",
+                firstFilm: "Lakshmi Kalyanam (2007)",
+                birthPlace: "Mumbai, Maharashtra, India",
+                gender: "female"
+            },
+            {
+                name: "Ileana D'Cruz",
+                firstFilm: "Devadasu (2006)",
+                birthPlace: "Mumbai, Maharashtra, India",
+                gender: "female"
+            },
+            {
+                name: "Trisha Krishnan",
+                firstFilm: "Varsham (2004)",
+                birthPlace: "Chennai, Tamil Nadu, India",
+                gender: "female"
+            },
+            {
+                name: "Tamannaah Bhatia",
+                firstFilm: "Sri (2005)",
+                birthPlace: "Mumbai, Maharashtra, India",
+                gender: "female"
+            },
+            {
+                name: "Pooja Hegde",
+                firstFilm: "Oka Laila Kosam (2014)",
+                birthPlace: "Mumbai, Maharashtra, India",
+                gender: "female"
+            },
+            {
+                name: "Rashmika Mandanna",
+                firstFilm: "Chalo (2018)",
+                birthPlace: "Virajpet, Karnataka, India",
+                gender: "female"
+            },
+            {
+                name: "Sai Pallavi",
+                firstFilm: "Fidaa (2017)",
+                birthPlace: "Kotagiri, Tamil Nadu, India",
+                gender: "female"
+            },
+            {
+                name: "Shruti Haasan",
+                firstFilm: "Anaganaga O Dheerudu (2011)",
+                birthPlace: "Chennai, Tamil Nadu, India",
+                gender: "female"
+            },
+            {
+                name: "Nayanthara",
+                firstFilm: "Lakshmi (2006)",
+                birthPlace: "Bangalore, Karnataka, India",
+                gender: "female"
+            },
+            {
+                name: "Hansika Motwani",
+                firstFilm: "Desamuduru (2007)",
+                birthPlace: "Mumbai, Maharashtra, India",
+                gender: "female"
+            },
+            {
+                name: "Keerthy Suresh",
+                firstFilm: "Nenu Sailaja (2016)",
+                birthPlace: "Chennai, Tamil Nadu, India",
+                gender: "female"
+            },
+            {
+                name: "Raashii Khanna",
+                firstFilm: "Oohalu Gusagusalade (2014)",
+                birthPlace: "New Delhi, India",
+                gender: "female"
+            },
+            {
+                name: "Ritu Varma",
+                firstFilm: "Pelli Choopulu (2016)",
+                birthPlace: "Hyderabad, Telangana, India",
+                gender: "female"
+            },
+            {
+                name: "prabhas",
+                firstFilm: "eshwar(2002)",
+                birthPlace: "Hyderabad, Telangana, India",
+                gender: "male"
+            }
+        ];
+        for (var i = 0; i <= actors.length - 1; i++) {
+            var a = document.createElement("li")
+
+            var x = document.createElement("h1");
+            x.innerText = actors[i].name
+
+            var y = document.createElement("h2")
+            y.innerText = actors[i].firstFilm
+
+            var z = document.createElement("h3");
+            z.innerText = actors[i].birthPlace
+
+            var c = document.createElement('h2');
+            c.innerText = actors[i].gender
+            a.appendChild(x);
+            a.appendChild(y);
+            a.appendChild(z);
+            a.appendChild(c);
+
+
+            var o = document.getElementById("div").appendChild(a)
+            if (actors[i].gender == "male") {
+                a.style.backgroundColor = "lightpink"
+            }
+
+
+            // o.appendChild(a)
+
+        }
+
+    </script>
+</body>
+
+</html>

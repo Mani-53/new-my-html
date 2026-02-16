@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* .abc {
+            height: 200px;
+            padding: 30px;
+            width: 300px;
+
+        } */
+
+        /* .abc:hover {
+            height: 210px;
+            width: 310px;
+        } */
+        img {
+            width: 300px;
+            height: 300px;
+        }
+
+        #div {
+            width: 50px;
+            position: relative;
+            left: 120px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <img src="https://finalweapon.net/wp-content/uploads/2025/03/Solo-Leveling-Season-2-final-episode-trailer.webp"
+        alt="" id="img">
+    <div id="div">
+        <button onclick="next()">Next</button>
+        <button onclick="prev()">prev</button>
+    </div>
+    <script>
+        const images = [
+            "https://finalweapon.net/wp-content/uploads/2025/03/Solo-Leveling-Season-2-final-episode-trailer.webp",
+            "https://tse1.mm.bing.net/th?q=solo+leveling+season+4+release+date",
+            "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2024/10/solo.jpg"
+        ];
+
+        let i = 0
+        function next() {
+            i++
+            if (i >= images.length) {
+                i = 0
+            }
+            document.getElementById("img").src = images[i]
+        }
+        function prev() {
+
+            if (i <= 0) {
+                i = images.length
+            }
+            i--
+            document.getElementById("img").src = images[i]
+        }
+
+    </script>
+</body>
+
+</html>

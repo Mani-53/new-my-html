@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="text">
+    <button onclick="addto()">add
+
+
+    </button>
+
+    <ul id="ul">
+
+    </ul>
+    <script>
+        // array = ["mani", "sandeep", "tharun"]
+
+        // function genui() {
+        //     for (var i = 0; i <= array.length - 1; i++) {
+        //         var x = document.createElement("li");
+        //         x.innerText = array[i];
+        //         document.getElementById("ul").appendChild(x)
+
+        //     }
+        // }
+        // genui()
+        // function addto() {
+        //     document.getElementById("ul").innerText = ''
+        //     var y = document.getElementById("text").value;
+        //     array.push(y)
+        //     genui()
+        // }
+
+
+        function addto() {
+            if (document.getElementById("text").value != "") {
+                var x = document.createElement("li");
+
+                x.innerText = document.getElementById("text").value
+
+                var btn = document.createElement("button");
+                btn.innerText = "delete"
+                
+                document.getElementById("ul").appendChild(x)
+                document.getElementById("ul").appendChild(btn)
+
+                document.getElementById("text").value = ""
+
+
+                btn.onclick = function () {
+                    document.getElementById("ul").appendChild(x).remove()
+                    document.getElementById("ul").appendChild(btn).remove()
+                }
+
+            }
+
+        }
+        addto()
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form name="sform" onsubmit="aftersubmit(event)">
+        <label>Fullname</label><input type="text" id="fullname"><br><br><br>
+
+        <label>Gender</label><br>
+        <input type="radio" name="gender" value="male"><label>Male</label>
+        <input type="radio" name="gender" value="female"><label>Female</label>
+        <input type="radio" name="gender" value="other"><label>other</label><br><br>
+
+        <label>skills</label><br>
+        <input type="checkbox" name="skill" value="wd"><label>web development</label><br>
+        <input type="checkbox" name="skill" value="ml"><label>machine learning</label><br>
+        <input type="checkbox" name="skill" value="p"><label>python</label><br>
+        <input type="checkbox" name="skill" value="c"><label>c-language</label><br>
+        <input type="checkbox" name="skill" value="j"><label>java</label><br><br>
+
+        <address id="add">Address</address>
+        <textarea id="text" value="area"></textarea><br><br>
+
+        <button id="btn">submit</button>
+        <br><br>
+    </form>
+    <table border="1px solid black">
+        <thead>
+            <tr>
+                <th onclick="mani('fullname')">Fullname</th>
+                <th>Gender</th>
+                <th>Skills</th>
+                <th>Address</th>
+            </tr>
+        <tbody id="table"></tbody>
+        </thead>
+    </table>
+    <script>
+        var arr = []
+        function aftersubmit(ev) {
+            ev.preventDefault()
+            var person = {
+                fullname: '',
+                gender: "",
+                skills: [],
+                address: "",
+            }
+            person.skills = []
+
+            person.fullname = document.getElementById("fullname").value
+            person.gender = document.sform.gender.value
+            document.sform.skill.forEach(function (e) {
+                if (e.checked) {
+                    person.skills.push(e.value)
+                }
+            });
+
+            person.address = document.getElementById("text").value
+
+            arr.push(person)
+            fun()
+            document.sform.reset()
+            console.log(person)
+
+        }
+        function fun() {
+            document.getElementById("table").innerText = ""
+            arr.forEach(function (d) {
+                var x = document.createElement("tr")
+                var f = document.createElement("td")
+                f.innerText = d.fullname
+
+                var g = document.createElement("td")
+                g.innerText = d.gender
+
+                var s = document.createElement("td")
+                s.innerText = d.skills
+
+                var a = document.createElement("td")
+                a.innerText = d.address
+                x.appendChild(f)
+                x.appendChild(g)
+                x.appendChild(s)
+                x.appendChild(a)
+
+                document.getElementById("table").appendChild(x)
+            })
+
+        }
+        function mani(k) {
+            arr.sort(function (a, b) {
+                return a.fullname > b.fullname ? 1 : -1
+            })
+            fun()
+        }
+    </script>
+</body>
+
+</html>

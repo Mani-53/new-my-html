@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var a = +prompt();
+        var b = +prompt();
+        var c = +prompt();
+        d = a + b + c;
+        //while (d == 180) {
+        if (d == 180) {
+            console.log("it is valid");
+        }
+        if (a == b == c) {
+            console.log("it is equilateral");
+        }
+        else if (a == b || a == c || b == c) {
+            console.log("it is isosceles");
+        }
+        else {
+            console.log("it is scalene");
+        }
+        //    }
+    </script>
+</body>
+
+</html>

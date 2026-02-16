@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="h1">count:0</h1>
+    <button onclick="btn()" id="btn">play</button>
+    <!-- <button onclick="back()">back</button> -->
+    <script>
+        var i = 0
+        var time = null
+        // function btn() {
+        //     time = setInterval(function () {
+        //         i++
+        //         document.getElementById("h1").innerHTML = "count :" + i
+        //     }, 200)
+
+        // }
+        // function back() {
+        //     clearInterval(time)
+        // }
+        btn.addEventListener("click", function () {
+            if (!time) {
+                time = setInterval(function () {
+                    i++
+                    document.getElementById("h1").innerHTML = "count :" + i
+                }, 500)
+                document.getElementById("btn").innerText = "pause"
+
+            }
+            else {
+                clearInterval(time)
+            }
+        })
+
+    </script>
+</body>
+
+</html>

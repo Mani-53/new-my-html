@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/rxjs@7/dist/bundles/rxjs.umd.min.js"></script>
+
+</head>
+
+<body>
+    <button id="btn">submit</button>
+</body>
+<script>
+    // var button = rxjs.fromEvent(document.getElementById("btn"), "click")
+    // button.subscribe(function () {
+    //     console.log("button clicked")
+    // })
+    // function sub(a, b, m) {
+    //     m(a - b)
+    // }
+    // sub(89, 23, function (res) { console.log(res) })
+    function addseries(a, b, m) {
+        setTimeout(() => {
+            var sum = 0
+            for (var i = a; i <= b; i++) {
+                sum = sum + i
+            }
+            m(sum)
+        }, 2000)
+    }
+    addseries(10, 20, function (res) { console.log(res) })
+    console.log("hi,how are you?")
+    function addseries(a, b) {
+        var sum = 0
+        for (var i = a; i <= b; i++) {
+            sum = sum + i
+        }
+        return Promise.resolve(sum)
+    }
+    addseries(10, 10).then(function (res) { console.log("result: " + res) })
+</script>
+
+</html>

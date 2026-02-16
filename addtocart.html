@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Products</h2>
+
+    <script>
+        var s = 0
+        var l = 10
+        var ul = document.createElement("ul")
+        var body = document.createElement("div")
+        body.style.width = "100%"
+        var productsdiv = document.createElement("div")
+        var cartdiv = document.createElement("div")
+
+
+
+        var h2 = document.createElement("h2")
+        h2.innerText = "Cart"
+        cartdiv.appendChild(h2)
+
+        productsdiv.style.width = "70%"
+        cartdiv.style.width = "26%"
+        productsdiv.style.border = "1px solid black"
+        cartdiv.style.border = "1px solid black"
+        productsdiv.style.padding = "10px"
+        cartdiv.style.padding = "10px"
+        productsdiv.style.display = "flex"
+        productsdiv.style.flexWrap = "wrap"
+        productsdiv.style.gap = '2em'
+
+        body.appendChild(productsdiv)
+        body.appendChild(cartdiv)
+        body.style.display = "flex"
+        body.style.gap = "2em"
+        document.body.appendChild(body)
+        function fet() {
+            fetch(`https://dummyjson.com/products?limit=${l}&skip=${s}`).then((res) => { return res.json() }).then((data) => {
+                productsdiv.innerHTML = ""
+                genui(data.products)
+            })
+        }
+        fet()
+
+
+
+        function genui(products) {
+            products.forEach(function (product) {
+                var itemdiv = document.createElement("div")
+                itemdiv.style.height = "200px"
+                itemdiv.style.width = "150px"
+                itemdiv.style.border = "1px solid"
+                productsdiv.appendChild(itemdiv)
+                var img = document.createElement("img")
+                img.style.width = "120px"
+                img.style.height = "150px"
+                img.src = product.thumbnail
+                itemdiv.appendChild(img)
+                itemdiv.style.display = "flex"
+                itemdiv.style.flexDirection = "column"
+                itemdiv.style.justifyContent = "center"
+                itemdiv.style.alignItems = "center"
+                var btn = document.createElement("button")
+                btn.innerText = "ADD TO CART"
+                itemdiv.appendChild(btn)
+                btn.addEventListener("click", function () {
+                    var ul2 = document.createElement('ul')
+                    var li2 = document.createElement("li")
+                    li2.innerText = product.title
+                    ul2.appendChild(li2)
+                    cartdiv.appendChild(ul2)
+                })
+            })
+        }
+
+        var btnnext = document.createElement("button")
+        btnnext.innerText = "Next"
+        document.body.appendChild(btnnext)
+        btnnext.addEventListener("click", function () {
+
+            s = s + 10
+            fet()
+            if (s >= 90) {
+                btnnext.disabled = "true"
+            }
+
+        })
+    </script>
+</body>
+
+</html>

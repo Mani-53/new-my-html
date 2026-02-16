@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        tr:hover {
+            color: blue;
+            background-color: yellow;
+        }
+    </style>
+</head>
+
+<body>
+    <table border="1px">
+        <thead>
+            <tr>
+                <th onclick="mani('name')">Name</th>
+                <th onclick="mani('firstMovie')">firstMovie</th>
+            </tr>
+
+
+        </thead>
+        <tbody id="table">
+
+        </tbody>
+    </table>
+
+    <script>
+        const actors = [
+
+            { name: "Chiranjeevi", firstMovie: "Indra" },
+            { name: "Nagarjuna Akkineni", firstMovie: "Shiva" },
+            { name: "Venkatesh Daggubati", firstMovie: "Drushyam" },
+            { name: "Balakrishna", firstMovie: "Simha" },
+            { name: "Pawan Kalyan", firstMovie: "Gabbar Singh" },
+            { name: "Mahesh Babu", firstMovie: "Pokiri" },
+            { name: "Allu Arjun", firstMovie: "Arya" },
+            { name: "Ram Charan", firstMovie: "Magadheera" },
+            { name: "Jr. NTR", firstMovie: "Temper" },
+            { name: "Prabhas", firstMovie: "Baahubali" },
+            { name: "Nani", firstMovie: "Eega" },
+            { name: "Ravi Teja", firstMovie: "Kick" },
+            { name: "Sai Dharam Tej", firstMovie: "Subramanyam for Sale" },
+            { name: "Varun Tej", firstMovie: "Kanche" },
+            { name: "Vijay Deverakonda", firstMovie: "Arjun Reddy" }
+        ];
+        function abc() {
+            actors.forEach(function (actor) {
+
+
+                var ntr = document.createElement("tr");
+
+                var nametd = document.createElement("td");
+                nametd.innerText = actor.name
+
+
+
+                var ftd = document.createElement("td");
+                ftd.innerText = actor.firstMovie
+
+                ntr.appendChild(nametd);
+                ntr.appendChild(ftd);
+
+                var x = document.getElementById("table")
+                x.appendChild(ntr)
+            });
+
+
+        }
+        abc()
+        function mani(k) {
+
+            actors.sort(function (a, b) {
+                // if (a[k] > b[k]) {
+                //     return 1
+                // }
+                // else {
+                //     return -1
+                // }
+                return a[k] > b[k] ? 1 : -1
+            });
+            var y = document.getElementById("table").innerHTML = ""
+            abc()
+        }
+
+
+
+
+
+    </script>
+</body>
+
+</html>
